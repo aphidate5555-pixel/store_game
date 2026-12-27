@@ -98,7 +98,7 @@ fn router(app: App) -> Router {
  let h=r.headers_mut();
  h.insert(header::X_CONTENT_TYPE_OPTIONS,"nosniff".parse().unwrap());
  h.insert(header::CONTENT_SECURITY_POLICY,"default-src 'self'; script-src 'none'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'".parse().unwrap());
- h.insert(header::REFERRER_POLICY,"no-referrer".parse().unwrap());
+ h.insert(header::REFERRER_POLICY,"same-origin".parse().unwrap());
  h.entry(header::CACHE_CONTROL).or_insert("no-store".parse().unwrap());
  r
  }))

@@ -403,6 +403,13 @@ async fn upload(
         .bind(&code)
         .fetch_one(&a.db)
         .await?;
+    let count: i64 = sqlx::query_scalar("SELECT count(*) FROM photos WHERE code=?")
+        .bind(&code)
+        .fetch_one(&a.db)
+        .await?;
+    if count >= 5 {
+        return Err(Error(StatusCode::BAD_REQUEST, "เพิ่มได้สูงสุด 5 รูปต่อสินค้า"));
+    }
     let field = data
         .next_field()
         .await
@@ -421,8 +428,12 @@ async fn upload(
             )
         })?;
     let saved=sqlx::query("INSERT INTO photos(code,position,image,thumbnail) SELECT ?1,COALESCE(MAX(position)+1,0),?2,?3 FROM photos WHERE code=?1 HAVING COUNT(*)<5")
- .bind(&code).bind(full).bind(thumb).execute(&a.db).await?;
+ .bind(&code).bind(&full).bind(&thumb).execute(&a.db).await?;
     if saved.rows_affected() != 1 {
+        // A concurrent upload may have filled the last slot.
+        for key in Some(full).into_iter().chain(thumb) {
+            let _ = a.media.delete(&key.into()).await;
+        }
         return Err(invalid());
     }
     Ok(Redirect::to(&format!("/admin/products/{code}")))

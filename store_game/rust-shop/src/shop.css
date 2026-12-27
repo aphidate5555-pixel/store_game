@@ -94,3 +94,11 @@ input[type=checkbox] {width:20px;height:20px;vertical-align:middle}
  .order-link {font-size:.82rem}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.store-header>div>.search span:last-child {font:inherit}
+.game-tile > div {max-width:70%}
+.game-tile h3 {text-wrap:balance;overflow-wrap:anywhere}
+.hero-copy p {text-wrap:balance}
+.store-hero picture img {object-fit:cover}
+.store-hero .custom img {filter:brightness(.45)}
+.game-tile {scroll-margin-top:95px}
+#q {scroll-margin-top:95px}

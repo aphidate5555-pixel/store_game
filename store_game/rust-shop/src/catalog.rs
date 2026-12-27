@@ -194,11 +194,28 @@ pub async fn home(State(a): State<App>) -> Web<Response> {
     .fetch_all(&a.db)
     .await?;
     let (banner, small) = artwork("", s.banner.as_deref());
+    let title = sections["hero"]["title"]
+        .as_str()
+        .unwrap_or("ไอดีเกมพร้อมเล่น")
+        .to_owned();
+    let intro = sections["hero"]["subtitle"]
+        .as_str()
+        .unwrap_or(&s.description)
+        .to_owned();
+    let cta = sections["hero"]["cta_text"]
+        .as_str()
+        .unwrap_or("ดูไอดีทั้งหมด")
+        .to_owned();
+    let target = match sections["hero"]["cta_route"].as_str() {
+        Some("games") => "/games",
+        Some("contact") => "/contact",
+        _ => "/products",
+    };
     let body = view! {
     {enabled("hero").then(||view!{
-    <section class="store-hero"><a href="/products">
+    <section class="store-hero"><a href=target class:custom=s.banner.is_some()>
     <picture><source media="(max-width:640px)" srcset=small/><img src=banner alt="" fetchpriority="high"/></picture>
-    <div class="hero-copy"><h1>{s.name.clone()}</h1><strong>"ไอดีเกมพร้อมเล่น"</strong><p>{s.description.clone()}</p><span>"ดูไอดีทั้งหมด"{icon("arrow")}</span></div>
+    <div class="hero-copy"><h1>{s.name.clone()}</h1><strong>{title}</strong><p>{intro}</p><span>{cta}{icon("arrow")}</span></div>
     </a></section>})}
     {enabled("navigation").then(shortcuts)}
     {(enabled("categories")&&!games.is_empty()).then(||tiles(games))}
@@ -332,11 +349,16 @@ pub async fn detail(State(a): State<App>, Path(code): Path<String>) -> Page {
     let name = p.name.clone();
     let text = price(&p);
     let link = wa(&s, &p.code).filter(|_| !a.demo && p.status == "available");
+    let binding = match p.binding.as_str() {
+        "bound" => "ผูกบัญชีแล้ว",
+        "unbound" => "ยังไม่ได้ผูกบัญชี",
+        _ => "",
+    };
     let body = view! {<section class="wrap panel details">
     <div class="gallery">{gallery.into_iter().map(|pair|view!{<a href=pair.0.clone()>{picture(pair.clone(),name.clone())}</a>}).collect_view()}</div>
     <div><a href=format!("/products?game={}",p.game)>"← กลับไปเลือกสินค้า"</a>
     <h1>{p.name}</h1><strong class="price">{text}</strong>
-    <p>{status(&p.status)}" · รหัสสินค้า "<code>{p.code}</code></p><p>{p.rank}" "{p.binding}</p>
+    <p>{status(&p.status)}" · รหัสสินค้า "<code>{p.code}</code></p><p>{p.rank}" "{binding}</p>
     <p>{format!("ฮีโร่ {} · สกิน {}",p.heroes,p.skins)}</p>
     <p class="description">{p.description}</p>
     {link.map(|url|view!{<a class="order-link" href=url>"ทักร้านผ่าน WhatsApp"</a>})}

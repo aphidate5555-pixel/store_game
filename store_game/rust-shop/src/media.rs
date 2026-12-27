@@ -107,9 +107,12 @@ pub async fn upload(
     let mut keys = vec![];
     for bytes in files {
         let filename = format!("{}.webp", Uuid::new_v4().simple());
-        store
-            .put(&Key::from(filename.clone()), bytes.into())
-            .await?;
+        if let Err(error) = store.put(&Key::from(filename.clone()), bytes.into()).await {
+            for key in keys {
+                let _ = store.delete(&Key::from(key)).await;
+            }
+            return Err(error.into());
+        }
         keys.push(filename);
     }
     Ok((keys.remove(0), keys.pop()))
@@ -140,4 +143,41 @@ pub async fn sync(db: &sqlx::SqlitePool, src: Storage, dst: Storage) -> Result<(
     }
     println!("Verified {} objects", keys.len());
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use object_store::memory::InMemory;
+
+    #[tokio::test]
+    async fn copies_and_verifies_referenced_media_only() -> Result<()> {
+        // SQLite in-memory databases are private to one connection.
+        let db = sqlx::sqlite::SqlitePoolOptions::new()
+            .max_connections(1)
+            .connect("sqlite::memory:")
+            .await?;
+        sqlx::migrate!().run(&db).await?;
+        let local: Storage = Arc::new(InMemory::new());
+        let backup: Storage = Arc::new(InMemory::new());
+        let (key, _) = upload(
+            &local,
+            include_bytes!("../../public/art/jetez.webp").to_vec(),
+            false,
+        )
+        .await?;
+        sqlx::query("UPDATE settings SET logo=?")
+            .bind(&key)
+            .execute(&db)
+            .await?;
+        local.put(&Key::from("unused"), "unused".into()).await?;
+        sync(&db, local.clone(), backup.clone()).await?;
+        sync(&db, local.clone(), backup.clone()).await?;
+        assert!(backup.get(&Key::from("unused")).await.is_err());
+        let path = Key::from(key);
+        backup.put(&path, "existing".into()).await?;
+        assert!(sync(&db, local, backup.clone()).await.is_err());
+        assert_eq!(backup.get(&path).await?.bytes().await?, "existing");
+        Ok(())
+    }
 }
