@@ -81,7 +81,7 @@ export const SITE_DEFAULTS = {
 export type SiteDefaults = typeof SITE_DEFAULTS
 
 export const STORE_DEFAULTS = {
-  store_name: 'ร้านไอดีพร้อมเล่น',
+  store_name: 'JetEz ShopVtwo',
   store_description: 'ร้านไอดีเกมออนไลน์ สั่งซื้อผ่าน WhatsApp ส่งมอบไว',
   business_hours: 'ทุกวัน 09:00-23:00 น.',
   footer_text: 'ขอบคุณที่ใช้บริการ',

@@ -220,3 +220,18 @@ SMOKE_BASE_URL=https://example.com npm run smoke:routes
 curl -sI https://example.com/admin/ | head -1     # ต้องเป็น 307 ไม่ใช่ 200
 curl -s  https://example.com/robots.txt           # ต้องมี Disallow: /admin
 ```
+
+### หน้าร้าน JetEz ShopVtwo
+
+`npm run dev` ใช้ Turbopack ส่วน `npm run build` ใช้ Next.js ตามเดิม
+รูปจากแอดมินมีลำดับก่อนรูปสำรองใน `public/art` เสมอ
+ต้องการเปลี่ยนแบนเนอร์สำรอง ให้ใช้รูป PNG หรือ WebP อัตราส่วน 3:1 ที่ไม่มีข้อความตรงกลาง
+แล้วรันจากโฟลเดอร์เดียวกับ package.json
+
+```bash
+npm run art -- /path/to/banner.png
+```
+
+เครื่องมือ Rust ใน `tools/store-art` ใช้ Cargo (ทดสอบด้วย Rust 1.88) และตัวคอมไพล์ C สำหรับ libwebp
+สร้างแบนเนอร์ขนาด 1,920 และ 840 พิกเซล พร้อมปกเกมขนาดเล็ก 360 พิกเซล
+เก็บไฟล์ผลลัพธ์ใน Git เพื่อให้การเปิดเว็บและ deploy ไม่ต้องติดตั้ง Rust หรือแปลงภาพซ้ำ

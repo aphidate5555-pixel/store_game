@@ -18,8 +18,8 @@ export default async function manifest(): Promise<MetadataRoute.Manifest> {
       short_name: 'ปรับปรุง',
       start_url: '/',
       display: 'standalone',
-      background_color: '#08080A',
-      theme_color: '#E11D2E',
+      background_color: '#F2F6FC',
+      theme_color: '#1357C6',
     }
   }
 
@@ -33,8 +33,8 @@ export default async function manifest(): Promise<MetadataRoute.Manifest> {
     start_url: '/',
     display: 'standalone',
     orientation: 'portrait',
-    background_color: '#08080A',
-    theme_color: config.settings.primary_color || '#E11D2E',
+    background_color: '#F2F6FC',
+    theme_color: config.settings.primary_color || '#1357C6',
     lang: 'th',
     dir: 'ltr',
   }

@@ -9,7 +9,7 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3
 )
 
 /** Used only when the administrator has not set a store name yet. */
-export const FALLBACK_STORE_NAME = 'ร้านคีย์เกม'
+export const FALLBACK_STORE_NAME = 'JetEz ShopVtwo'
 
 type Settings = Database['public']['Tables']['store_settings']['Row']
 
@@ -17,7 +17,8 @@ type Settings = Database['public']['Tables']['store_settings']['Row']
  *  literal, so renaming the store in the admin updates every title at once. */
 export const storeName = (settings: Settings): string => {
   const name = settings.store_name?.trim()
-  return name && name.length > 0 ? name : FALLBACK_STORE_NAME
+  // Existing demo installations still carry the old seed name.
+  return name && name !== 'ร้านไอดีพร้อมเล่น' ? name : FALLBACK_STORE_NAME
 }
 
 export function absolute(path?: string | null): string | undefined {
@@ -27,17 +28,17 @@ export function absolute(path?: string | null): string | undefined {
 }
 
 /**
- * The icon is served from src/app/icon/route.tsx and is the only favicon
- * source in the project, so no `icons` field is declared here (C-35).
+ * The root layout adds the icon using the same settings read.
  */
 export function buildRootMetadata(settings: Settings, messages: Messages): Metadata {
   const name = storeName(settings)
+  const seoTitle = settings.seo_title?.trim().replace(/^ร้านไอดีพร้อมเล่น(?= — )/, name)
   const ogImage = absolute(settings.default_og_image_path)
 
   return {
     metadataBase: new URL(SITE_URL),
     title: {
-      default: settings.seo_title?.trim() || name,
+      default: seoTitle || name,
       template: messages.meta.titleTemplate(name),
     },
     description: settings.seo_description?.trim() || messages.meta.defaultDescription,
@@ -50,7 +51,7 @@ export function buildRootMetadata(settings: Settings, messages: Messages): Metad
       type: 'website',
       siteName: name,
       locale: 'th_TH',
-      title: settings.seo_title?.trim() || name,
+      title: seoTitle || name,
       url: '/',
       ...(ogImage
         ? { images: [{ url: ogImage, width: 1200, height: 630, alt: name }] }
@@ -58,7 +59,7 @@ export function buildRootMetadata(settings: Settings, messages: Messages): Metad
     },
     twitter: {
       card: 'summary_large_image',
-      title: settings.seo_title?.trim() || name,
+      title: seoTitle || name,
       ...(ogImage ? { images: [ogImage] } : {}),
     },
     robots: {

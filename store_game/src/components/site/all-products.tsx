@@ -1,3 +1,4 @@
+import { Package } from 'lucide-react'
 import Link from 'next/link'
 
 import { ProductCard } from '@/components/product/product-card'
@@ -33,9 +34,9 @@ export function AllProducts({
   if (shown.length === 0) return null
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-10">
+    <section className="store-shelf mx-auto max-w-6xl px-4 py-5">
       <div className="flex items-baseline justify-between gap-4">
-        <h2 className="text-lg font-semibold text-text">{m.allProducts.heading}</h2>
+        <h2 className="shelf-title"><Package aria-hidden="true" />{m.allProducts.heading}</h2>
         <Link
           href="/products"
           className="shrink-0 text-sm text-primary underline underline-offset-4 focus-ring rounded"
@@ -44,7 +45,7 @@ export function AllProducts({
         </Link>
       </div>
 
-      <ul className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4 lg:gap-5">
+      <ul className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
         {shown.map((product) => (
           <li key={product.id}>
             <ProductCard product={product} store={store} />

@@ -1,3 +1,4 @@
+import './store.css'
 import type { ReactNode } from 'react'
 
 import { fetchSiteConfig, type SiteConfig } from '@/lib/settings/query'
@@ -29,5 +30,14 @@ export default async function PublicLayout({ children }: { children: ReactNode }
     return <MaintenanceScreen message={config.maintenanceMessage} />
   }
 
-  return <>{children}</>
+  const { primary_color: primary, accent_color: accent } = config.settings
+  return (
+    <div
+      className="storefront"
+      data-blue={!primary || primary.toUpperCase() === '#E11D2E'}
+      data-violet={!accent || accent.toUpperCase() === '#F59E0B'}
+    >
+      {children}
+    </div>
+  )
 }

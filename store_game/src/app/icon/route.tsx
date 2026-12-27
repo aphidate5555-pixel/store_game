@@ -4,23 +4,13 @@ import { fetchSiteConfig } from '@/lib/settings/query'
 import { storeName } from '@/lib/catalog/seo'
 import { brandMediaUrl } from '@/lib/storage/media-url'
 
-/**
- * The favicon, and the only source of one (C-35).
- *
- * A dynamic route rather than a static file, because the store's icon is
- * uploaded at runtime. The earlier arrangement declared `icons` in the root
- * metadata AND shipped a static file, which left two sources and whichever
- * one the browser had cached — so a new logo took minutes to appear.
- *
- * There is deliberately no `export const dynamic = 'force-static'` here: the
- * cached header would be exactly the bug this file exists to fix.
- */
+/** Dynamic PNG icon for clients that require a rasterized letter fallback. */
 export const size = { width: 32, height: 32 }
 export const contentType = 'image/png'
 
 export async function GET(): Promise<Response> {
   let iconUrl: string | null = null
-  let name = 'คีย์'
+  let name = 'JetEz ShopVtwo'
 
   try {
     const config = await fetchSiteConfig()
@@ -37,7 +27,7 @@ export async function GET(): Promise<Response> {
     return Response.redirect(iconUrl, 302)
   }
 
-  // The default mark: a rounded square in the brand red with the store's
+  // The default mark: a rounded square in the brand blue with the store's
   // first letter. Generated rather than shipped, so there is one less binary
   // in the repository and it always matches the fallback palette.
   return new ImageResponse(
@@ -49,7 +39,7 @@ export async function GET(): Promise<Response> {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          background: '#E11D2E',
+          background: '#1357C6',
           borderRadius: 8,
           color: '#FFFFFF',
           fontSize: 20,

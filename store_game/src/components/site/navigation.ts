@@ -89,7 +89,7 @@ export function buildFooterLinks(
   // no link at all rather than an anchor to an arbitrary host.
   const social: { label: string; href: string }[] = []
   const candidates: [string, string | null][] = [
-    ['Facebook', settings.facebook_url],
+    ['Facebook', settings.facebook_url ?? 'https://www.facebook.com/profile.php?id=61596093682188'],
     ['TikTok', settings.tiktok_url],
     ['Instagram', settings.instagram_url],
   ]

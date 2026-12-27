@@ -6,6 +6,7 @@ import './globals.css'
 import { fetchSiteConfig } from '@/lib/settings/query'
 import { brandCssBlock, cssBlockToStyle } from '@/lib/settings/brand-css'
 import { buildRootMetadata } from '@/lib/catalog/seo'
+import { brandMediaUrl } from '@/lib/storage/media-url'
 import { getMessages } from '@/lib/i18n'
 
 /**
@@ -26,7 +27,11 @@ export const dynamic = 'force-dynamic'
 export async function generateMetadata(): Promise<Metadata> {
   try {
     const config = await fetchSiteConfig()
-    return buildRootMetadata(config.settings, getMessages())
+    const icon = brandMediaUrl(config.settings.favicon_path) ?? '/art/jetez.webp'
+    return {
+      ...buildRootMetadata(config.settings, getMessages()),
+      icons: { icon, apple: '/apple-icon' },
+    }
   } catch {
     // Fail closed. Returning a minimal metadata object keeps the maintenance
     // screen indexable-suppressed rather than crashing the render.
@@ -57,24 +62,6 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
 
   return (
     <html lang="th" className={thai.variable} style={style}>
-      <head>
-        {/*
-          One line, inline, before paint. Anything hidden with opacity-0 waits
-          for data-js, so without JavaScript the content is visible rather than
-          invisible — see the [data-js] rule in globals.css.
-
-          The body is a string literal with no interpolation, so no value from
-          the database can reach it. The structured data blocks are emitted by
-          the pages that own them, through ldJson(); the root layout does not
-          carry one, because a WebSite node on every URL is noise.
-        */}
-        <script
-          /* eslint-disable-next-line react/no-danger -- literal string, no interpolated value */
-          dangerouslySetInnerHTML={{
-            __html: `document.documentElement.setAttribute('data-js','true')`,
-          }}
-        />
-      </head>
       <body className="min-h-svh bg-ink text-text antialiased">
         <a
           href="#main"

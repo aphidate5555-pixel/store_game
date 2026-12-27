@@ -51,6 +51,7 @@ const CSP = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  devIndicators: false,
   // href values come from the database and the route registry, so they cannot
   // be statically checked. Typing them as `Route` would be a lie. (C-23)
   typedRoutes: false,

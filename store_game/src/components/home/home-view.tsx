@@ -1,5 +1,6 @@
 import { SiteHeader } from '@/components/site/header'
 import { SiteFooter } from '@/components/site/footer'
+import { Shortcuts } from '@/components/site/shortcuts'
 import { Hero } from '@/components/site/hero'
 import { TrustBar } from '@/components/site/trust-bar'
 import { CategoryGrid } from '@/components/site/category-grid'
@@ -38,12 +39,12 @@ export async function HomeView({ variant = SHIPPED_VARIANT }: { variant?: Varian
     <ToastProvider>
       <SiteHeader settings={settings} sections={sections} />
 
-      <main id="main">
+      <main id="main" className="store-home">
         {isSectionEnabled(sections, 'hero') ? (
           <Hero sections={sections} variant={variant} settings={settings} />
         ) : null}
 
-        {isSectionEnabled(sections, 'trust') ? <TrustBar sections={sections} /> : null}
+        {isSectionEnabled(sections, 'navigation') ? <Shortcuts /> : null}
 
         {isSectionEnabled(sections, 'categories') ? (
           <CategoryGrid games={home.games} sections={sections} />
@@ -62,6 +63,7 @@ export async function HomeView({ variant = SHIPPED_VARIANT }: { variant?: Varian
           <AllProducts products={home.latest} sections={sections} store={settings} />
         ) : null}
 
+        {isSectionEnabled(sections, 'trust') ? <TrustBar sections={sections} /> : null}
         <WhatsAppCta store={settings} />
       </main>
 

@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import type { Metadata } from 'next'
 
 /**
@@ -28,14 +29,11 @@ export function MaintenanceScreen({
   return (
     <main
       id="main"
-      className="min-h-svh grid place-items-center px-4 py-16"
+      className="storefront grid place-items-center px-4 py-16"
       data-maintenance={isError ? 'error' : 'on'}
     >
-      <div className="max-w-md text-center">
-        <div
-          aria-hidden="true"
-          className="mx-auto mb-6 size-14 rounded-2xl border border-line bg-surface-2"
-        />
+      <div className="max-w-md rounded-2xl bg-white p-8 text-center shadow-xl">
+        <Image src="/art/jetez.webp" width={88} height={88} unoptimized alt="JetEz ShopVtwo" className="mx-auto mb-6 rounded-full" />
 
         <h1 className="text-xl font-semibold text-text">เว็บไซต์กำลังปรับปรุง</h1>
 

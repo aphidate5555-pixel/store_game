@@ -1,3 +1,4 @@
+import { Sparkles } from 'lucide-react'
 import Link from 'next/link'
 
 import { ProductCard } from '@/components/product/product-card'
@@ -38,9 +39,9 @@ export function FeaturedProducts({
   )
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-10">
+    <section className="store-shelf mx-auto max-w-6xl px-4 py-5">
       <div className="flex items-baseline justify-between gap-4">
-        <h2 className="text-lg font-semibold text-text">{title}</h2>
+        <h2 className="shelf-title"><Sparkles aria-hidden="true" />{title}</h2>
         <Link
           href="/products"
           className="shrink-0 text-sm text-primary underline underline-offset-4 focus-ring rounded"
@@ -65,7 +66,7 @@ export function FeaturedProducts({
           ))}
         </ul>
       ) : (
-        <ul className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4 lg:gap-5">
+        <ul className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
           {shown.map((product) => (
             <li key={product.id}>{card(product)}</li>
           ))}

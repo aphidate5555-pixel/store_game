@@ -6,7 +6,8 @@
     "node": ">=20.11.0"
   },
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --turbopack",
+    "art": "cargo run --release --locked --manifest-path tools/store-art/Cargo.toml --",
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",

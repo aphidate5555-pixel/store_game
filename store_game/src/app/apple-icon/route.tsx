@@ -18,7 +18,7 @@ export const contentType = 'image/png'
 
 export async function GET(): Promise<Response> {
   let iconUrl: string | null = null
-  let name = 'คีย์'
+  let name = 'JetEz ShopVtwo'
 
   try {
     const config = await fetchSiteConfig()
@@ -42,7 +42,7 @@ export async function GET(): Promise<Response> {
           alignItems: 'center',
           justifyContent: 'center',
           // Opaque on purpose — see the note above.
-          background: '#E11D2E',
+          background: '#1357C6',
           color: '#FFFFFF',
           fontSize: 96,
           fontWeight: 700,

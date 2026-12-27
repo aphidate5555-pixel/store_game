@@ -30,7 +30,7 @@ export function SiteFooter({
   const year = new Date().getUTCFullYear()
 
   return (
-    <footer className="mt-16 border-t border-line bg-surface">
+    <footer className="store-footer mt-12 border-t border-line bg-surface/75">
       <div className="mx-auto max-w-6xl px-4 py-10">
         <div className="grid gap-8 md:grid-cols-3">
           <div>

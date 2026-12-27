@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { MessageCircle, Search } from 'lucide-react'
+import { Boxes, Gamepad2, Home, MessageCircle, Search, Store } from 'lucide-react'
 
 import { getMessages } from '@/lib/i18n'
 import { storeName } from '@/lib/catalog/seo'
@@ -20,6 +20,9 @@ export function SiteHeader({
   sections: readonly SectionRow[]
 }) {
   const m = getMessages()
+  const icons: Record<string, typeof Home> = {
+    '/': Home, '/products': Boxes, '/games': Gamepad2, '/contact': MessageCircle,
+  }
   const items = buildNavItems(sections)
   const flags = navPayload(sections)
   const logo = storeLogoUrl(settings)
@@ -27,8 +30,8 @@ export function SiteHeader({
   const whatsappHref = flags.showWhatsapp ? safeStoreWhatsAppUrl(settings) : null
 
   return (
-    <header className="sticky top-0 z-30 border-b border-line bg-surface/95 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4">
+    <header className="store-header sticky top-0 z-30">
+      <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4">
         <Link
           href="/"
           className="flex shrink-0 items-center gap-2.5 rounded-lg focus-ring"
@@ -45,9 +48,9 @@ export function SiteHeader({
           ) : (
             <span
               aria-hidden="true"
-              className="grid size-9 place-items-center rounded-lg bg-primary text-sm font-bold text-on-primary shadow-sm shadow-primary/30"
+              className="grid size-10 place-items-center rounded-full ring-2 ring-white"
             >
-              {name.slice(0, 1)}
+              <Image alt="" src="/art/jetez.webp" width={40} height={40} unoptimized className="rounded-full" />
             </span>
           )}
           <span className="max-w-[11rem] truncate text-sm font-bold tracking-tight text-text sm:max-w-none sm:text-base">
@@ -55,29 +58,34 @@ export function SiteHeader({
           </span>
         </Link>
 
-        <nav aria-label="เมนูหลัก" className="ml-auto hidden md:block">
+        <nav aria-label="เมนูหลัก" className="ml-auto hidden lg:block">
           <ul className="flex items-center gap-1">
-            {items.map((item: NavItem) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="inline-flex min-h-11 items-center rounded-lg px-3.5 text-sm font-medium text-text-2 transition-colors duration-micro hover:bg-surface-2 hover:text-text focus-ring"
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
+            {items.map((item: NavItem) => {
+              const Icon = icons[item.href] ?? Store
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="inline-flex min-h-11 items-center rounded-lg px-3.5 text-sm font-medium text-text-2 transition-colors duration-micro hover:bg-surface-2 hover:text-text focus-ring"
+                  >
+                    <Icon size={16} aria-hidden="true" className="mr-1.5" />
+                    {item.label}
+                  </Link>
+                </li>
+              )
+            })}
           </ul>
         </nav>
 
-        <div className="ml-auto flex items-center gap-1.5 md:ml-2">
+        <div className="ml-auto flex items-center gap-1.5 lg:ml-2">
           {flags.showSearch ? (
             <Link
               href="/products"
               aria-label={m.search.label}
-              className="grid size-11 place-items-center rounded-lg text-text-2 transition-colors duration-micro hover:bg-surface-2 hover:text-text focus-ring"
+              className="flex h-11 min-w-11 items-center justify-center gap-1 rounded-full bg-surface px-3 text-text-2 transition-colors duration-micro hover:bg-surface-2 hover:text-text focus-ring"
             >
-              <Search size={20} aria-hidden="true" />
+              <Search size={16} aria-hidden="true" />
+              <span className="hidden text-sm sm:inline">{m.hero.searchCta}</span>
             </Link>
           ) : null}
 

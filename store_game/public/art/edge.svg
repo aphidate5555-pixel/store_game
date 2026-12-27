@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 900" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="blue" x2="1" y2="1"><stop stop-color="#153cba"/><stop offset=".57" stop-color="#3b93fb"/><stop offset="1" stop-color="#59faff"/></linearGradient>
+  <linearGradient id="ray" x2="1" y2="0"><stop stop-color="#00ffff"/><stop offset="1" stop-color="#0059fc" stop-opacity="0"/></linearGradient>
+  <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2" fill="#fff" opacity=".54"/></pattern>
+  <radialGradient id="star"><stop stop-color="white"/><stop offset=".15" stop-color="#96ffff"/><stop offset="1" stop-color="#13ffff" stop-opacity="0"/></radialGradient>
+ </defs>
+ <rect width="300" height="900" fill="url(#blue)"/>
+ <path fill="#052faa" opacity=".64" d="M0 440l225-225v30L0 470zM0 488l165-165h44L0 532zM0 850l300-300v84L34 900H0zM0 135L135 0h25L0 160z"/>
+ <path fill="url(#ray)" d="M0 370L300 70v12L0 382zM0 681l217-217h66L0 747zM0 898l290-290v35L33 900H0z"/>
+ <path fill="none" stroke="#b9ffff" stroke-width="2" d="M12 0v347m0 33v110m0 105v272M0 701l190-190h29l65-65M0 240l99-99v-16L224 0M0 798l300-300"/>
+ <path fill="none" stroke="#0c42a2" stroke-width="2" d="M0 301h58l80-80h50l60-60M22 868l106-106v-40l162-162M0 554l140-140h100"/>
+ <path fill="none" stroke="#153cb8" stroke-width="6" d="M97 355l10 10-10 10m20-20 10 10-10 10m20-20 10 10-10 10m20-20 10 10-10 10"/>
+ <path fill="url(#dots)" d="M17 90h100v110H17zm25 646h100v145H42z"/>
+ <g fill="url(#star)"><circle cx="95" cy="140" r="37"/><circle cx="58" cy="300" r="25"/><circle cx="177" cy="515" r="44"/><circle cx="91" cy="707" r="26"/></g>
+</svg>

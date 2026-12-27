@@ -1,0 +1,198 @@
+/* The light palette only applies to the public catalogue. */
+.storefront {
+  color-scheme: light;
+  --color-ink: #eff5fc;
+  --color-surface: #fff;
+  --color-surface-2: #f2f6fc;
+  --color-surface-3: #e6efff;
+  --color-text: #0d1938;
+  --color-text-2: #304466;
+  --color-text-3: #526280;
+}
+.storefront[data-blue="true"] {
+  --color-primary: #1357c6;
+  --color-primary-hover: #073a94;
+  --color-primary-soft: #d5e9ff;
+  --color-on-primary: white;
+}
+.storefront[data-violet="true"] { --color-accent: #6d29c1; }
+.storefront {
+  --color-success: #006239;
+  --color-danger: #ad1433;
+  --color-warning: #904400;
+  --color-line: #d7e3f3;
+  --color-line-ctl: #a1b4ce;
+  --color-focus: #0063df;
+  color: var(--color-text);
+  background: #f2f6fc;
+  min-height: 100svh;
+  isolation: isolate;
+}
+.storefront::before, .storefront::after {
+  content: '';
+  z-index: -1;
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: max(20vw, (100vw - 880px) / 2);
+  background: url(/art/edge.svg) left / 100% 100% no-repeat;
+  mask-image: linear-gradient(90deg, black, transparent);
+  pointer-events: none;
+}
+.storefront::after { left: auto; right: 0; transform: scaleX(-1); }
+/* Blur the header background only. A filter on the header itself traps
+   the fixed mobile menu inside the toolbar's bounding box. */
+.store-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.store-header::before, .store-footer {
+  background: #ffffffb8;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 1px 12px #19377814;
+}
+.store-header > div { height: 74px; }
+.store-header > div > a { min-width: 0; flex-shrink: 1; }
+.store-header > div > a > span:first-child { flex-shrink: 0; }
+.store-header > div > a > span:last-child { font-size: clamp(16px,1.5vw,21px); }
+.store-header > div > nav a { white-space: nowrap; padding-inline: .7rem; }
+.store-header > div > nav a:hover { color: #0451cd; background: #d9ecff; }
+.store-header a:active, .shortcuts > :active { scale: .97; }
+.store-hero, .shortcuts {
+  width: min(1120px, 100% - 2rem);
+  margin: 14px auto 0;
+}
+.store-hero { container-type: inline-size; }
+.store-hero a, .shortcuts > *, .game-tile {
+  overflow: hidden;
+  position: relative;
+  background: #020a1c;
+  border-radius: 13px;
+  color: white;
+  box-shadow: 0 5px 15px #04226021;
+}
+.store-hero a {
+  display: grid;
+  place-items: center;
+  min-height: 33.33cqw;
+  padding: 2cqw;
+  text-align: center;
+  --color-focus: #7affff;
+}
+.store-hero[data-variant="b"] a { min-height: 40cqw; }
+.store-hero img, .game-tile img { transition: transform .55s ease-out; }
+.hero-copy { position: relative; max-width: 80cqw; overflow-wrap: anywhere; }
+.hero-copy h1, .shortcuts b, .game-tile h3 {
+  background: linear-gradient(165deg,#fff 8%,#47eeff 38%,#328dff 70%,#9169ff);
+  background-clip: text;
+  color: transparent;
+  font-weight: 700;
+}
+.hero-copy h1 {
+  font: italic 1000 7.2cqw/1.25 Arial, var(--font-thai), sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -.045em;
+  filter: drop-shadow(0 0 17px #2077ff55);
+}
+.hero-copy strong { font-size: 3cqw; letter-spacing: .03em; }
+.hero-copy p { font-size: clamp(12px,1.48cqw,17px); color: #dfedff; margin: .6cqw auto 1.6cqw; }
+.hero-copy span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: .4em 1.4em;
+  border-radius: 24px;
+  background: linear-gradient(110deg,#005fd9,#5033d3);
+  border: 1px solid #9cdcff;
+  font-size: clamp(12px,1.45cqw,16px);
+  font-weight: 600;
+}
+.shortcuts { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
+.shortcuts > * {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  aspect-ratio: 2;
+  gap: 5%;
+  background: linear-gradient(#01052233,#020a2577), url(/art/banner-sm.webp) center/100% 100%;
+  cursor: pointer;
+  container-type: inline-size;
+}
+.shortcuts svg { width: 28%; height: auto; color: #4edfff; filter: drop-shadow(0 4px 6px #256aff); }
+.shortcuts span { font-size: 8cqw; font-weight: 700; line-height: 1.4; }
+.shortcuts b { display: block; font-size: 13cqw; line-height: 1.1; font-style: italic; }
+.shelf-title { display: flex; align-items: center; gap: .55rem; font-size: 1.3rem; font-weight: 700; }
+.shelf-title svg { color: #1467df; }
+.game-tile {
+  display: flex;
+  align-items: center;
+  min-height: 136px;
+  padding: 1.4rem;
+  isolation: isolate;
+}
+.game-tile::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #000820 0%, #001236df 40%, #00123618 90%);
+  z-index: 1;
+}
+.game-tile img { object-position: center 12%; }
+.game-tile > div:last-of-type, .game-tile > svg { position: relative; z-index: 2; }
+.game-tile > svg { margin-left: auto; flex-shrink: 0; }
+.game-tile h3 { font-size: clamp(20px,2vw,29px); font-style: italic; line-height: 1.25; }
+.game-tile span { font-size: 14px; }
+.storefront .product-tile { padding: 10px; border-radius: 15px; box-shadow: 0 4px 12px #12356d14; }
+.storefront .order-link { background: #088654; color: white; font-weight: 700; }
+.storefront .order-link:hover { background: #036841; }
+.shop-guide {
+  margin: auto;
+  width: min(410px,92vw);
+  text-align: center;
+  border-radius: 18px;
+  color: white;
+  background: #021332 url(/art/banner-sm.webp) center/100% 100%;
+  padding: 24px;
+}
+.shop-guide::backdrop { background: #040c22b5; backdrop-filter: blur(6px); }
+.shop-guide > div { padding: 0 12px 28px; }
+.shop-guide > div svg { width: 86px; height: 86px; color: #45dbff; margin: 22px auto; }
+.shop-guide h2 { font-size: 1.75rem; font-weight: 700; margin-bottom: 10px; }
+.shop-guide button { background: white; color: #082158; border-radius: 14px; padding: 10px; cursor: pointer; }
+.shop-guide button:not(.guide-close) { width: 100%; margin-top: 10px; }
+.shop-guide .guide-close { position: absolute; top: 12px; right: 12px; border-radius: 50%; }
+body:has(.shop-guide[open]) { overflow: hidden; }
+@media (max-width: 767px) {
+  .store-header > div { height: 62px; }
+  .storefront::before, .storefront::after { opacity: .5; }
+  .shortcuts { grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .shortcuts > * { aspect-ratio: 2.35; }
+  .store-hero a { min-height: 48cqw; }
+  .store-hero a::after { content: ""; position: absolute; inset: 0; background: #00092430; }
+  .hero-copy { z-index: 1; }
+  .hero-copy h1 { font-size: 8.6cqw; }
+  .hero-copy strong { font-size: 4.6cqw; }
+  .hero-copy p { max-width: 60cqw; line-height: 1.45; text-wrap: balance; }
+  .game-tile { min-height: 106px; padding: 16px; }
+  .storefront .product-tile { padding: 6px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy, .shop-guide[open], .shop-guide[open] > div { animation: rise-in .32s ease-out; }
+  .shortcuts > *, .game-tile, .product-tile { transition: transform .22s ease, box-shadow .22s ease; }
+  @media (hover:hover) {
+    .shortcuts > *:hover, .game-tile:hover, .product-tile:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 9px 20px #04348233;
+    }
+    .store-hero:hover img, .game-tile:hover img { transform: scale(1.05); }
+  }
+  @supports (animation-timeline: view()) {
+    .store-shelf li {
+      animation: rise-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 22%;
+    }
+  }
+}

@@ -11,7 +11,6 @@ import {
   type CatalogQueryInput,
   type RawSearchParams,
 } from './search-params'
-import type { Database } from '@/lib/database.types'
 
 import type {
   EnrichedProduct,
@@ -236,7 +235,6 @@ const cachedGameCards = unstable_cache(
 export const getGameCards = (limit = 8): Promise<GameCard[]> => cachedGameCards(limit)
 
 export interface HomeData {
-  readonly sections: Database['public']['Tables']['site_sections']['Row'][]
   readonly games: GameCard[]
   readonly featured: EnrichedProduct[]
   readonly latest: EnrichedProduct[]
@@ -246,8 +244,7 @@ const cachedHome = unstable_cache(
   async (): Promise<HomeData> => {
     const db = await getPublicDb('site')
 
-    const [shell, cards, products] = await Promise.all([
-      db.rpc('get_site_shell'),
+    const [cards, products] = await Promise.all([
       db.rpc('game_catalog_cards'),
       searchProducts(db, {
         p_pattern: null,
@@ -262,19 +259,13 @@ const cachedHome = unstable_cache(
       }),
     ])
 
-    if (shell.error) throw shell.error
     if (cards.error) throw cards.error
-
-    const shellRow = shell.data as
-      | { settings?: unknown; sections?: Database['public']['Tables']['site_sections']['Row'][] }
-      | null
 
     const gamesList = (cards.data ?? []) as GameCard[]
     const enriched = await enrichProducts(products.items, gamesList)
     const featuredOnly = enriched.filter((p) => p.featured_at !== null)
 
     return {
-      sections: shellRow?.sections ?? [],
       games: gamesList,
       featured: featuredOnly.length > 0 ? featuredOnly : enriched,
       latest: enriched,
